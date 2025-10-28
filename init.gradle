@@ -1,0 +1,26 @@
+// Archivo init.gradle para resolver conflictos con Eclipse
+// Este archivo evita que Eclipse busque archivos de inicialización inexistentes
+
+allprojects {
+    // Configuración básica para todos los proyectos
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    
+    // Configuración de Java
+    if (project.plugins.hasPlugin('java')) {
+        java {
+            toolchain {
+                languageVersion = JavaLanguageVersion.of(21)
+            }
+        }
+    }
+}
+
+// Configuración específica para evitar conflictos con Eclipse
+gradle.projectsEvaluated {
+    tasks.withType(JavaCompile) {
+        options.compilerArgs += ['-parameters']
+    }
+}
